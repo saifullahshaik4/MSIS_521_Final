@@ -1,0 +1,31 @@
+{
+  "best_model": "RidgeRegression",
+  "selection_rule": "Highest R\u00b2; if all R\u00b2\u22640, lowest RMSE wins.",
+  "all_models": [
+    {
+      "model_name": "RidgeRegression",
+      "mae": 1248.5767169040428,
+      "rmse": 1442.2992161553816,
+      "r2": -0.0003044966251988246
+    },
+    {
+      "model_name": "RandomForestRegressor",
+      "mae": 1270.3122582222222,
+      "rmse": 1475.705934689021,
+      "r2": -0.04717950499047485
+    },
+    {
+      "model_name": "GradientBoostingRegressor",
+      "mae": 1248.9849240142053,
+      "rmse": 1442.7860394110028,
+      "r2": -0.0009798816917971909
+    }
+  ],
+  "performance_notes": [
+    "Best model selected: RidgeRegression",
+    "  MAE:  1248.58",
+    "  RMSE: 1442.30",
+    "  R\u00b2:   -0.0003",
+    "WARNING: R\u00b2 is negative, meaning the model performs worse than predicting the mean. The structured features available in Phase 1 have limited predictive power for product_sales."
+  ]
+}

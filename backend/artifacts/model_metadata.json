@@ -1,0 +1,52 @@
+{
+  "model_name": "RidgeRegression",
+  "target_variable": "product_sales",
+  "numeric_features": [
+    "engagements",
+    "estimated_reach",
+    "campaign_duration_days"
+  ],
+  "categorical_features": [
+    "platform",
+    "influencer_category",
+    "campaign_type"
+  ],
+  "all_features": [
+    "engagements",
+    "estimated_reach",
+    "campaign_duration_days",
+    "platform",
+    "influencer_category",
+    "campaign_type"
+  ],
+  "training_timestamp": "2026-03-06T10:53:37.359042+00:00",
+  "dataset_shape": {
+    "rows": 150000,
+    "columns": 7
+  },
+  "train_rows": 120000,
+  "test_rows": 30000,
+  "preprocessing": {
+    "numeric": "SimpleImputer(strategy='median')",
+    "categorical": "SimpleImputer(most_frequent) + OneHotEncoder(handle_unknown='ignore')"
+  },
+  "best_model_metrics": {
+    "model_name": "RidgeRegression",
+    "mae": 1248.5767169040428,
+    "rmse": 1442.2992161553816,
+    "r2": -0.0003044966251988246
+  },
+  "artifact_paths": {
+    "model": "/Users/sashaik/Documents/MSIS_521_final/backend/artifacts/best_model.joblib",
+    "metrics": "/Users/sashaik/Documents/MSIS_521_final/backend/artifacts/evaluation_metrics.json",
+    "feature_importance": "/Users/sashaik/Documents/MSIS_521_final/backend/artifacts/feature_importance.csv",
+    "metadata": "/Users/sashaik/Documents/MSIS_521_final/backend/artifacts/model_metadata.json"
+  },
+  "business_context": "Phase 1 backend: predicts product_sales from structured campaign metadata (platform, category, campaign type, engagements, reach, duration). Designed to evolve into a full semantic influencer-brand matching platform using NLP embeddings and cosine similarity.",
+  "caveats": [
+    "Dataset contains structured campaign metadata only \u2014 no influencer bios or text.",
+    "Model performance reflects the signal available in this structured dataset.",
+    "Negative or near-zero R\u00b2 indicates the structured features alone are weakly predictive.",
+    "Full NLP semantic matching requires richer text data (Phase 2)."
+  ]
+}
